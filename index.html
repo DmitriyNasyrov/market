@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анализ рынка и документация — Сборы в Казани</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f5f5f5;color:#1a1a1a;padding:20px}
+.wrap{max-width:900px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e0e0e0}
+.header{background:#0B1F3A;color:#fff;padding:20px 24px}
+.header h1{font-size:18px;font-weight:600;margin-bottom:4px}
+.header p{font-size:13px;opacity:.7}
+.tabs{display:flex;border-bottom:1px solid #e0e0e0;background:#fafafa}
+.tab{padding:12px 20px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:#666;border-bottom:2px solid transparent}
+.tab.on{color:#0B1F3A;border-bottom:2px solid #0B1F3A}
+.tab:hover:not(.on){background:#f0f0f0}
+.pane{display:none;padding:24px}.pane.on{display:block}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.kpi{background:#f0f4f8;border-radius:8px;padding:14px;text-align:center}
+.kpi-val{font-size:20px;font-weight:600;line-height:1}
+.kpi-label{font-size:11px;color:#666;margin-top:5px;line-height:1.4}
+.c-blue{color:#1565C0}.c-green{color:#2E7D32}.c-amber{color:#E65100}
+
+.seg-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#666;margin:0 0 10px}
+.comp-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:20px}
+.comp-table th{text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#888;padding:7px 10px;border-bottom:1px solid #e0e0e0;background:#fafafa}
+.comp-table td{padding:9px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.comp-table tr.us td{background:#E3F2FD;font-weight:600}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.bg-green{background:#E8F5E9;color:#2E7D32}
+.bg-amber{background:#FFF3E0;color:#E65100}
+.bg-red{background:#FFEBEE;color:#C62828}
+.bg-info{background:#E3F2FD;color:#1565C0}
+.bg-gray{background:#f0f0f0;color:#555}
+
+.pos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.pos-card{border:1px solid #e0e0e0;border-radius:8px;padding:14px}
+.pos-card-title{font-size:13px;font-weight:600;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #f0f0f0}
+.pos-item{font-size:12px;color:#444;line-height:1.7;display:flex;gap:7px;margin-bottom:3px}
+.pos-item::before{content:'→';color:#1565C0;flex-shrink:0}
+
+.price-block{border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;margin-bottom:16px}
+.price-block-head{padding:12px 16px;background:#fafafa;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0e0e0}
+.price-block-title{font-size:13px;font-weight:600}
+.price-row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #f0f0f0}
+.price-row:last-child{border-bottom:none}
+.price-row.hl{background:#E3F2FD}
+.price-label{flex:1;font-size:13px}
+.price-label small{display:block;font-size:11px;color:#888;margin-top:2px}
+.price-val{font-size:14px;font-weight:600;min-width:100px;text-align:right}
+.price-delta{font-size:11px;min-width:55px;text-align:right}
+.delta-pos{color:#C62828}.delta-neg{color:#2E7D32}
+
+.doc-section{margin-bottom:10px}
+.doc-head{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:8px;cursor:pointer;border:1px solid #e0e0e0;background:#fafafa;user-select:none}
+.doc-head:hover{background:#f0f0f0}
+.doc-icon{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ic-b{background:#E3F2FD}.ic-g{background:#E8F5E9}.ic-a{background:#FFF3E0}.ic-r{background:#FFEBEE}.ic-p{background:#EDE7F6}
+.doc-meta{flex:1}
+.doc-title{font-size:13px;font-weight:600}
+.doc-subtitle{font-size:11px;color:#888;margin-top:2px}
+.doc-count{font-size:11px;color:#888;white-space:nowrap}
+.doc-chev{font-size:11px;color:#aaa;transition:transform .2s}
+.doc-chev.open{transform:rotate(180deg)}
+.doc-body{display:none;border:1px solid #e0e0e0;border-top:none;border-radius:0 0 8px 8px}
+.doc-body.open{display:block}
+.doc-item{display:flex;gap:10px;padding:9px 14px;border-bottom:1px solid #f5f5f5;align-items:flex-start}
+.doc-item:last-child{border-bottom:none}
+.doc-check{width:18px;height:18px;border-radius:4px;border:1.5px solid #ccc;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .15s}
+.doc-check.done{background:#E8F5E9;border-color:#4CAF50;color:#2E7D32}
+.doc-name{font-size:13px;margin-bottom:2px}
+.doc-note{font-size:11px;color:#777;line-height:1.5}
+.doc-tag{display:inline-block;font-size:9px;font-weight:600;padding:1px 6px;border-radius:8px;margin-left:6px;vertical-align:middle}
+.dt-crit{background:#FFEBEE;color:#C62828}
+.dt-org{background:#FFF3E0;color:#E65100}
+.dt-kid{background:#E3F2FD;color:#1565C0}
+.dt-med{background:#E8F5E9;color:#2E7D32}
+
+.prog-wrap{margin-bottom:20px;padding:14px 16px;background:#f0f4f8;border-radius:8px}
+.prog-label{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:8px}
+.prog-bar{height:6px;background:#ddd;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:#4CAF50;border-radius:3px;transition:width .3s}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="header">
+  <h1>Анализ рынка, ценообразование и документация</h1>
+  <p>Детские спортивные сборы в Казани — Деревня Универсиады · 2026</p>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="show('market',this)">Анализ рынка</button>
+  <button class="tab" onclick="show('price',this)">Ценообразование</button>
+  <button class="tab" onclick="show('docs',this)">Документация (чеклист)</button>
+</div>
+
+<!-- РЫНОК -->
+<div class="pane on" id="pane-market">
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-val c-blue">25–45 тыс.</div><div class="kpi-label">Средняя цена 7 дней по России (полный пакет)</div></div>
+    <div class="kpi"><div class="kpi-val c-green">35 тыс. ₽</div><div class="kpi-label">Ваша цена — нижняя граница среднего сегмента</div></div>
+    <div class="kpi"><div class="kpi-val c-amber">+40–60%</div><div class="kpi-label">Наценка Сочи / Адлер летом vs Казань</div></div>
+    <div class="kpi"><div class="kpi-val c-blue">Mad Wave</div><div class="kpi-label">Прямой конкурент на Деревне Универсиады</div></div>
+  </div>
+
+  <div class="seg-title">Конкурентная карта — детские спортивные сборы России 2025–2026</div>
+  <table class="comp-table">
+    <tr><th>Организатор / формат</th><th>Локация</th><th>7 дней</th><th>14 дней</th><th>Виды спорта</th><th>Сегмент</th></tr>
+    <tr><td><b>Mad Wave Camp (плавание)</b><br><span style="color:#888">Деревня Универсиады</span></td><td>Казань, ДУ</td><td>40–55 тыс.</td><td>нет</td><td>Плавание</td><td><span class="badge bg-amber">Премиум</span></td></tr>
+    <tr><td><b>Академия «Чертаново»</b><br><span style="color:#888">Футбольные сборы</span></td><td>Москва</td><td>54–63 тыс.</td><td>нет</td><td>Футбол</td><td><span class="badge bg-red">Премиум+</span></td></tr>
+    <tr><td><b>НИЛЬС (Адлер)</b><br><span style="color:#888">Черноморский пансионат</span></td><td>Адлер</td><td>62–88 тыс.</td><td>80–87 тыс.</td><td>Мультиспорт</td><td><span class="badge bg-red">Высокий</span></td></tr>
+    <tr><td><b>Базы Подмосковья</b><br><span style="color:#888">Newseason, Заря и др.</span></td><td>МО</td><td>29–33 тыс.</td><td>61–82 тыс.</td><td>Мультиспорт</td><td><span class="badge bg-green">Средний</span></td></tr>
+    <tr><td><b>Пилигрим+ / Юг</b><br><span style="color:#888">Краснодарский край</span></td><td>Туапсе/Сочи</td><td>—</td><td>46–56 тыс.</td><td>Плавание, игровые</td><td><span class="badge bg-green">Средний</span></td></tr>
+    <tr><td><b>Клубные сборы СПб</b><br><span style="color:#888">Единоборства, плавание</span></td><td>СПб регион</td><td>20–25 тыс.</td><td>—</td><td>Единоборства</td><td><span class="badge bg-gray">Эконом</span></td></tr>
+    <tr class="us"><td>⭐ <b>Ваши сборы — Казань ДУ</b><br><span>4 вида спорта, полный пакет</span></td><td>Казань, ДУ</td><td>35 тыс.</td><td>80 тыс.</td><td>4 вида</td><td><span class="badge bg-info">Средний+</span></td></tr>
+  </table>
+
+  <div class="pos-grid">
+    <div class="pos-card">
+      <div class="pos-card-title" style="color:#2E7D32">Сильные стороны</div>
+      <div class="pos-item">Профессиональная инфраструктура ПГУФКСиТ — объекты уровня федеральных сборных</div>
+      <div class="pos-item">Единственные в регионе с 4 видами спорта в одном кампусе</div>
+      <div class="pos-item">Цена ниже черноморских конкурентов на 40–50% при сопоставимых объектах</div>
+      <div class="pos-item">Казань — узнаваемый спортивный бренд у родителей по всей России</div>
+      <div class="pos-item">Охраняемый кампус с КПП — сильный аргумент для тревожных родителей</div>
+    </div>
+    <div class="pos-card">
+      <div class="pos-card-title" style="color:#C62828">Угрозы и слабости</div>
+      <div class="pos-item">Mad Wave Camp уже работает на этом объекте — знает инфраструктуру лучше</div>
+      <div class="pos-item">Нет репутации и отзывов — пилот без соцдоказательств</div>
+      <div class="pos-item">Конкуренты на юге предлагают море и климат как дополнительный бонус</div>
+      <div class="pos-item">Московские академии используют силу бренда (Чертаново, Динамо)</div>
+      <div class="pos-item">Команда из 2 человек — риск операционной перегрузки при 70+ детях</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ЦЕНЫ -->
+<div class="pane" id="pane-price">
+
+  <div class="price-block">
+    <div class="price-block-head"><div class="price-block-title">7-дневные сборы — рекомендуемые цены</div><span class="badge bg-info">Полный пакет</span></div>
+    <div class="price-row"><div class="price-label">Стандарт (60–100 детей)<small>Деревня Универсиады, Буревестник, Зилант, стадион</small></div><div class="price-val">35 000 ₽</div><div class="price-delta">база</div></div>
+    <div class="price-row"><div class="price-label">Ранняя птица до 1 мая<small>−15% без изменения программы — лучший инструмент заполнения</small></div><div class="price-val">29 750 ₽</div><div class="price-delta delta-neg">−15%</div></div>
+    <div class="price-row"><div class="price-label">Группа 10+ детей от клуба/федерации<small>Оптовая скидка за гарантированный объём</small></div><div class="price-val">31 500 ₽</div><div class="price-delta delta-neg">−10%</div></div>
+    <div class="price-row hl"><div class="price-label">⭐ Премиум — основной зал ДВВС или выделенная дорожка<small>При отдельном договоре с объектом — рост цены обоснован</small></div><div class="price-val">42 000 ₽</div><div class="price-delta delta-pos">+20%</div></div>
+    <div class="price-row"><div class="price-label">Приезжают со своими тренерами<small>Вычет тренерского состава из сметы ~3–4 тыс./чел</small></div><div class="price-val">31 000 ₽</div><div class="price-delta delta-neg">−11%</div></div>
+  </div>
+
+  <div class="price-block">
+    <div class="price-block-head"><div class="price-block-title">14-дневные сборы — рекомендуемые цены</div><span class="badge bg-amber">Расширенный пакет</span></div>
+    <div class="price-row"><div class="price-label">Стандарт<small>Всё из 7-дневного + углублённая программа + 4 экскурсии + индивидуальный план</small></div><div class="price-val">80 000 ₽</div><div class="price-delta">база</div></div>
+    <div class="price-row"><div class="price-label">Ранняя птица до 1 мая</div><div class="price-val">68 000 ₽</div><div class="price-delta delta-neg">−15%</div></div>
+    <div class="price-row hl"><div class="price-label">⭐ Премиум 14 дней — с видеоанализом и мед. тестированием</div><div class="price-val">95 000 ₽</div><div class="price-delta delta-pos">+19%</div></div>
+  </div>
+
+  <div class="price-block">
+    <div class="price-block-head"><div class="price-block-title">Изменение цены при смене объекта</div><span style="font-size:12px;color:#888">Важно знать при переговорах</span></div>
+    <div class="price-row"><div class="price-label">Деревня Универсиады — стандарт (база)<small>Буревестник, Зилант, стадион, корпуса ДУ — проживание + спорт рядом</small></div><div class="price-val">35 000 ₽</div><div class="price-delta">0%</div></div>
+    <div class="price-row"><div class="price-label">ДВВС (Дворец водных видов спорта)<small>Отдельная аренда 50-метрового + ежедневный трансфер с Ленинки</small></div><div class="price-val">41–44 тыс.</div><div class="price-delta delta-pos">+18–25%</div></div>
+    <div class="price-row"><div class="price-label">Городской отель Казани + сторонний зал<small>Выше категория номеров, но ниже качество спортобъекта и теряется время на трансфер</small></div><div class="price-val">40–45 тыс.</div><div class="price-delta delta-pos">+15–28%</div></div>
+    <div class="price-row"><div class="price-label">Загородная база / лагерь Татарстана<small>Ниже класс объектов, нет городских экскурсий, ограниченная инфраструктура</small></div><div class="price-val">28–32 тыс.</div><div class="price-delta delta-neg">−10–20%</div></div>
+    <div class="price-row"><div class="price-label">Другой регион РФ (Сочи / Адлер / Самара)<small>Логистика дороже, аренда залов в высокий сезон выше. Обосновать родителям сложнее.</small></div><div class="price-val">50–90 тыс.</div><div class="price-delta delta-pos">+43–157%</div></div>
+  </div>
+
+</div>
+
+<!-- ДОКУМЕНТЫ -->
+<div class="pane" id="pane-docs">
+
+  <div class="prog-wrap">
+    <div class="prog-label"><span>Прогресс сбора документов</span><span id="prog-text">0 / 0 отмечено</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <div id="doc-sections"></div>
+
+</div>
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('pane-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+const docData=[
+  {title:"Юридическая база организатора",icon:"📋",cls:"ic-b",sub:"Регистрация, договоры, налоги",items:[
+    {n:"Регистрация ИП (ОКВЭД 85.51, 93.19, 79.90)",d:"ОКВЭД 85.51 — допобразование, 93.19 — прочая спортивная деятельность. Обязателен хотя бы один из них.",t:"crit"},
+    {n:"Постановка на учёт — УСН 6% (уведомление в ФНС)",d:"Подаётся одновременно с регистрацией ИП или в течение 30 дней",t:"crit"},
+    {n:"Открытие расчётного счёта ИП",d:"Для приёма оплаты по договору от юридических лиц (федераций, клубов)",t:"org"},
+    {n:"Договор с ГАУ РТ «Деревня Универсиады» на размещение",d:"Основной договор — фиксирует даты, количество мест, стоимость. Заключать за 3–4 месяца.",t:"crit"},
+    {n:"Договор с ПГУФКСиТ на аренду спортивных объектов",d:"Буревестник, Зилант, стадион — отдельные договора или единый. Уточнить у ДУ схему взаимодействия.",t:"crit"},
+    {n:"Договор с лицензированным перевозчиком (автобусы)",d:"Копия лицензии перевозчика, паспорта водителей, техпаспорта транспорта — обязательны для детских поездок",t:"org"},
+    {n:"Договор с кейтерингом / столовой ПГУФКСиТ",d:"Питание 5 раз в день. Меню согласовывается с Роспотребнадзором до начала смены.",t:"org"},
+    {n:"Договор со страховой компанией (НС для детей)",d:"Страхование от несчастных случаев на весь период сборов — обязательно. Копии полисов выдаются родителям.",t:"crit"},
+    {n:"Договор с медработником (трудовой или ГПХ)",d:"Фельдшер или медсестра с действующим сертификатом. Медицинская книжка обязательна.",t:"crit"},
+  ]},
+  {title:"Документы для Роспотребнадзора и МЧС",icon:"🏛",cls:"ic-r",sub:"Уведомление не позднее чем за 2 месяца до смены",items:[
+    {n:"Уведомление в Роспотребнадзор об открытии смены",d:"Обязательно по СанПиН 2.4.4.2599-10, п.1.4. Не позднее 2 месяцев до начала оздоровительного сезона.",t:"crit"},
+    {n:"Включение в реестр организаторов детского отдыха РТ",d:"ФЗ №465-ФЗ от 28.12.2016 — работать без реестра незаконно. Подаётся в Минмолодёжи РТ.",t:"crit"},
+    {n:"Санитарно-эпидемиологическое заключение на объект",d:"Запросить у ГАУ РТ «Деревня Универсиады» действующее заключение Роспотребнадзора на их объект.",t:"crit"},
+    {n:"Согласованное примерное меню",d:"Меню на 7 / 14 дней, согласованное с Роспотребнадзором до начала смены. Отдельно — меню для аллергиков.",t:"crit"},
+    {n:"Программа производственного контроля питания",d:"Требования к хранению продуктов, температурному режиму, контролю поставщиков",t:"org"},
+    {n:"Акты дезинфекции, дератизации, дезинсекции",d:"Обязательны для жилых корпусов и пищеблока перед каждым заездом детей",t:"org"},
+    {n:"Разрешение от государственного пожарного надзора (МЧС)",d:"Пожарная безопасность объекта. У ДУ должно быть своё — запросите копию и проверьте дату.",t:"crit"},
+  ]},
+  {title:"Договоры и согласия от родителей (на каждого ребёнка)",icon:"👨‍👩‍👧",cls:"ic-a",sub:"Собираются до заезда, хранятся у организатора всю смену",items:[
+    {n:"Договор об оказании услуг (родитель ↔ ИП)",d:"Публичная оферта или индивидуальный договор. Обязательно прописать: состав услуг, сроки, цену, ответственность, порядок возврата денег.",t:"crit"},
+    {n:"Согласие на выезд / проживание ребёнка без родителей",d:"Внутри РФ — достаточно простой письменной формы с паспортными данными родителя. Нотариус не нужен.",t:"crit"},
+    {n:"Согласие на обработку персональных данных (152-ФЗ)",d:"Обязательно по ФЗ-152 — отдельный документ на персональные данные ребёнка и родителей",t:"crit"},
+    {n:"Согласие на медицинское вмешательство (ФЗ-323)",d:"Даёт медработнику право оказывать помощь ребёнку без срочного звонка родителю",t:"crit"},
+    {n:"Согласие на фото- и видеосъёмку",d:"Публикация в MAX-чате и соцсетях. Без согласия — нарушение ст. 152.1 ГК РФ об изображении гражданина.",t:"org"},
+    {n:"Анкета здоровья ребёнка",d:"Хронические заболевания, аллергии, принимаемые препараты, ограничения по физической нагрузке",t:"kid"},
+  ]},
+  {title:"Медицинские документы от каждого ребёнка",icon:"🏥",cls:"ic-g",sub:"Собираются за 3–14 дней до заезда — следите за сроками действия!",items:[
+    {n:"Медсправка формы 079/у",d:"Основной документ. Содержит: перенесённые болезни, прививки, медгруппу, отсутствие противопоказаний. Срок действия — до даты выезда из лагеря.",t:"crit"},
+    {n:"Справка об эпидемиологическом окружении",d:"Выдаётся педиатром за 3 рабочих дня до отъезда. Срок действия — 3 дня. Самый критичный срок по логистике!",t:"crit"},
+    {n:"Анализ на яйца глист и энтеробиоз",d:"Обязателен при посещении бассейна (Буревестник). Действителен 10 дней. Родители должны сдать заранее.",t:"med"},
+    {n:"Результат пробы Манту / диаскинтест",d:"Давность не более 1 года. Или заключение фтизиатра с флюорографией при отказе от теста.",t:"med"},
+    {n:"Полис ОМС (копия)",d:"На случай госпитализации в казанские больницы — обязательно для любых детских поездок",t:"kid"},
+    {n:"Свидетельство о рождении / паспорт ребёнка (копия)",d:"Для заселения в ДУ — пропускной режим требует идентификации всех проживающих",t:"kid"},
+    {n:"Список принимаемых лекарств с дозировкой (если есть)",d:"Передаётся медработнику на смене. Препараты хранятся в медпункте, выдаются по расписанию.",t:"med"},
+  ]},
+  {title:"Внутренние операционные документы",icon:"⚙️",cls:"ic-p",sub:"Разрабатывает организатор до начала смены",items:[
+    {n:"Программа смены (план на каждый день)",d:"Расписание тренировок, экскурсий, питания, досуга. Согласовывается с тренерами и предоставляется в Роспотребнадзор.",t:"crit"},
+    {n:"Утверждённый режим дня",d:"Обязателен для Роспотребнадзора. Включает: подъём, зарядку, завтрак, тренировки, тихий час, ужин, отбой.",t:"crit"},
+    {n:"Штатное расписание смены",d:"Все должности, ФИО, функции — тренеры, вожатые, медик, координаторы. Обновляется перед каждой сменой.",t:"org"},
+    {n:"Должностные инструкции персонала",d:"Для вожатых — особенно важно: алгоритм при ЧП, при травме, при конфликте между детьми.",t:"org"},
+    {n:"Список детей с контактами 2–3 родителей",d:"Актуальный телефон на каждого ребёнка. Обновляется за день до заезда. Хранится у директора смены.",t:"org"},
+    {n:"Журнал движения детей (книга приказов)",d:"Фиксируются заезд, выезд, переводы, ЧП. Юридически значимый документ — вести обязательно.",t:"crit"},
+    {n:"Протокол действий при ЧП",d:"Пожар, травма, исчезновение ребёнка, массовое заболевание — пошаговые алгоритмы для каждого сотрудника.",t:"crit"},
+    {n:"Инструктажи персонала с подписями",d:"Охрана труда, пожарная безопасность, работа с детьми. Оригиналы с подписями — хранить у организатора.",t:"org"},
+  ]},
+  {title:"Документы на каждого сотрудника",icon:"👤",cls:"ic-b",sub:"До начала смены — справка об отсутствии судимости: запрашивать за 30+ дней!",items:[
+    {n:"Личная медицинская книжка",d:"Обязательна для ВСЕХ сотрудников без исключения. Отметки о медосмотре, прививках, санитарном минимуме.",t:"crit"},
+    {n:"Справка об отсутствии судимости",d:"Обязательна по ФЗ-124 для всех, кто работает с детьми. Запрашивается через Госуслуги, срок изготовления ~30 дней — заказывайте заранее!",t:"crit"},
+    {n:"Трудовой договор или договор ГПХ",d:"С каждым сотрудником — обязателен до начала работы. Для ГПХ — акт выполненных работ по окончании смены.",t:"org"},
+    {n:"Дипломы и сертификаты тренеров",d:"Копии документов о спортивной квалификации и педагогическом / тренерском образовании",t:"org"},
+    {n:"Инструктаж по охране труда (с подписью)",d:"Фиксируется до начала работы. Хранится у организатора.",t:"org"},
+  ]},
+];
+
+function renderDocs(){
+  const cont=document.getElementById('doc-sections');
+  cont.innerHTML='';
+  docData.forEach((sec,si)=>{
+    const div=document.createElement('div');
+    div.className='doc-section';
+    div.style.marginBottom='10px';
+    div.innerHTML=`<div class="doc-head" onclick="td(${si})">
+      <div class="doc-icon ${sec.cls}">${sec.icon}</div>
+      <div class="doc-meta"><div class="doc-title">${sec.title}</div><div class="doc-subtitle">${sec.sub}</div></div>
+      <div class="doc-count">${sec.items.length} документов</div>
+      <span class="doc-chev" id="dc-${si}">▼</span>
+    </div>
+    <div class="doc-body" id="db-${si}">
+      ${sec.items.map((it,ii)=>`<div class="doc-item">
+        <div class="doc-check" id="ck-${si}-${ii}" onclick="tc(${si},${ii})"></div>
+        <div><div class="doc-name">${it.n}<span class="doc-tag dt-${it.t}">${it.t==='crit'?'Критично':it.t==='org'?'Орг.':it.t==='kid'?'Ребёнок':'Медицина'}</span></div><div class="doc-note">${it.d}</div></div>
+      </div>`).join('')}
+    </div>`;
+    cont.appendChild(div);
+  });
+  upd();
+}
+function td(si){
+  const b=document.getElementById('db-'+si),c=document.getElementById('dc-'+si);
+  const o=b.classList.toggle('open');c.classList.toggle('open',o);
+}
+function tc(si,ii){
+  const c=document.getElementById(`ck-${si}-${ii}`);
+  const d=c.classList.toggle('done');c.textContent=d?'✓':'';upd();
+}
+function upd(){
+  const all=document.querySelectorAll('.doc-check').length;
+  const done=document.querySelectorAll('.doc-check.done').length;
+  const pct=all>0?Math.round(done/all*100):0;
+  document.getElementById('prog-text').textContent=`${done} / ${all} отмечено`;
+  document.getElementById('prog-fill').style.width=pct+'%';
+}
+renderDocs();
+</script>
+</body>
+</html>
